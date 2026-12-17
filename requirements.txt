@@ -1,0 +1,6 @@
+pymupdf==2.2
+langchain-text-splitters==1.2.0
+ollama==0.6.5
+chromadb==1.5.9
+streamlit==1.68.0
+pandas==3.1.2

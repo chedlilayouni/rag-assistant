@@ -1,0 +1,220 @@
+[
+  {
+    "id": "T1",
+    "type": "explicite",
+    "question": "What is the non-parametric memory used in the RAG models of Lewis et al.?",
+    "expected": "A dense vector index of Wikipedia, accessed with a pre-trained neural retriever (DPR). (lewis2020 p.1-2)",
+    "expected_sources": [
+      "lewis2020_rag_knowledge_intensive_nlp.pdf"
+    ],
+    "answer": "The non-parametric memory used in the RAG models of Lewis et al. is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. [1][3]",
+    "insufficient": false,
+    "retrieved": [
+      {
+        "rank": 1,
+        "chunk_id": "lewis2020_rag_knowledge_intensive_nlp.pdf::0035",
+        "location": "p. 7",
+        "similarity": 0.7971
+      },
+      {
+        "rank": 2,
+        "chunk_id": "lewis2020_rag_knowledge_intensive_nlp.pdf::0044",
+        "location": "p. 9",
+        "similarity": 0.7729
+      },
+      {
+        "rank": 3,
+        "chunk_id": "lewis2020_rag_knowledge_intensive_nlp.pdf::0001",
+        "location": "p. 1",
+        "similarity": 0.7564
+      },
+      {
+        "rank": 4,
+        "chunk_id": "wikipedia_retrieval_augmented_generation.md::0018",
+        "location": "section « Challenges »",
+        "similarity": 0.7365
+      }
+    ],
+    "cited_sources": [
+      "lewis2020_rag_knowledge_intensive_nlp.pdf"
+    ],
+    "cited_locations": [
+      "lewis2020_rag_knowledge_intensive_nlp.pdf p. 7",
+      "lewis2020_rag_knowledge_intensive_nlp.pdf p. 1"
+    ],
+    "seconds": 12.0
+  },
+  {
+    "id": "T2",
+    "type": "explicite",
+    "question": "Qui a créé word2vec et en quelle année ?",
+    "expected": "Une équipe de Google dirigée par Tomas Mikolov, en 2013. (wikipedia_word_embedding, section Development and history)",
+    "expected_sources": [
+      "wikipedia_word_embedding.md"
+    ],
+    "answer": "Tomas Mikolov a créé word2vec en 2013. [1]",
+    "insufficient": false,
+    "retrieved": [
+      {
+        "rank": 1,
+        "chunk_id": "wikipedia_word_embedding.md::0004",
+        "location": "section « Development and history of the approach »",
+        "similarity": 0.7714
+      },
+      {
+        "rank": 2,
+        "chunk_id": "wikipedia_word_embedding.md::0011",
+        "location": "section « Software »",
+        "similarity": 0.6393
+      },
+      {
+        "rank": 3,
+        "chunk_id": "wikipedia_word_embedding.md::0008",
+        "location": "section « For biological sequences: BioVectors »",
+        "similarity": 0.6058
+      },
+      {
+        "rank": 4,
+        "chunk_id": "wikipedia_word_embedding.md::0013",
+        "location": "section « Ethical implications »",
+        "similarity": 0.604
+      }
+    ],
+    "cited_sources": [
+      "wikipedia_word_embedding.md"
+    ],
+    "cited_locations": [
+      "wikipedia_word_embedding.md section « Development and history of the approach »"
+    ],
+    "seconds": 12.9
+  },
+  {
+    "id": "T3",
+    "type": "multi-passages",
+    "question": "What are the main challenges and limitations of retrieval-augmented generation?",
+    "expected": "RAG does not remove the need for retraining entirely; LLMs may not recognise when they lack information; conflicting or outdated sources can be merged into misleading answers; the model may misinterpret retrieved data; risk of RAG poisoning. (wikipedia_retrieval_augmented_generation, sections Challenges + RAG poisoning)",
+    "expected_sources": [
+      "wikipedia_retrieval_augmented_generation.md"
+    ],
+    "answer": "According to the excerpts, the main challenges and limitations of retrieval-augmented generation are:\n\n* Continuing challenges around evaluation [1]\n* Challenges around ethics [1]\n* Challenges around clinical reliability [1]\n* The need for frequent retraining is reduced, but not eliminated, as new information may require retraining the model [4]\n\nNote that the excerpts do not provide a comprehensive list of challenges and limitations, but rather mention a few specific ones.",
+    "insufficient": false,
+    "retrieved": [
+      {
+        "rank": 1,
+        "chunk_id": "wikipedia_retrieval_augmented_generation.md::0008",
+        "location": "section « Applications »",
+        "similarity": 0.8116
+      },
+      {
+        "rank": 2,
+        "chunk_id": "wikipedia_prompt_engineering.md::0023",
+        "location": "section « Retrieval-augmented generation (RAG) »",
+        "similarity": 0.8096
+      },
+      {
+        "rank": 3,
+        "chunk_id": "wikipedia_retrieval_augmented_generation.md::0000",
+        "location": "section « Introduction »",
+        "similarity": 0.8004
+      },
+      {
+        "rank": 4,
+        "chunk_id": "wikipedia_retrieval_augmented_generation.md::0005",
+        "location": "section « Process »",
+        "similarity": 0.7887
+      }
+    ],
+    "cited_sources": [
+      "wikipedia_retrieval_augmented_generation.md"
+    ],
+    "cited_locations": [
+      "wikipedia_retrieval_augmented_generation.md section « Applications »",
+      "wikipedia_retrieval_augmented_generation.md section « Process »"
+    ],
+    "seconds": 20.0
+  },
+  {
+    "id": "T4",
+    "type": "reformulation (de T1)",
+    "question": "Dans l'article de Lewis et al., où le modèle va-t-il chercher les connaissances externes qu'il utilise pour générer ses réponses ?",
+    "expected": "Dans un index vectoriel dense de Wikipédia, interrogé par un retriever neuronal pré-entraîné (DPR). (lewis2020 p.1-3)",
+    "expected_sources": [
+      "lewis2020_rag_knowledge_intensive_nlp.pdf"
+    ],
+    "answer": "Le modèle RAG (Retrieval-Augmented Generation) va chercher les connaissances externes dans un mémoire non-paramétrique (retrieval-based) qui est différent de son mémoire paramétrique. Ce mémoire non-paramétrique permet au modèle de récupérer et d'utiliser des données supplémentaires au-delà de son ensemble d'entraînement original. [3]\n\nIl est également mentionné que le modèle RAG ne nécessite pas de reformation de l'ensemble d'entraînement pour ajouter de nouvelles connaissances, mais plutôt une simple mise à jour du mémoire externe. [3]\n\nEnfin, l'article de Lewis et al. mentionne que le modèle RAG combine un mémoire paramétrique avec un mémoire non-paramétrique, ce qui permet d'ajouter et de réviser facilement les connaissances. [2]",
+    "insufficient": false,
+    "retrieved": [
+      {
+        "rank": 1,
+        "chunk_id": "lewis2020_rag_knowledge_intensive_nlp.pdf::0029",
+        "location": "p. 6",
+        "similarity": 0.6723
+      },
+      {
+        "rank": 2,
+        "chunk_id": "lewis2020_rag_knowledge_intensive_nlp.pdf::0002",
+        "location": "p. 1",
+        "similarity": 0.6686
+      },
+      {
+        "rank": 3,
+        "chunk_id": "wikipedia_retrieval_augmented_generation.md::0005",
+        "location": "section « Process »",
+        "similarity": 0.6677
+      },
+      {
+        "rank": 4,
+        "chunk_id": "wikipedia_prompt_engineering.md::0026",
+        "location": "section « Using language models to generate prompts »",
+        "similarity": 0.6673
+      }
+    ],
+    "cited_sources": [
+      "lewis2020_rag_knowledge_intensive_nlp.pdf",
+      "wikipedia_retrieval_augmented_generation.md"
+    ],
+    "cited_locations": [
+      "lewis2020_rag_knowledge_intensive_nlp.pdf p. 1",
+      "wikipedia_retrieval_augmented_generation.md section « Process »"
+    ],
+    "seconds": 51.5
+  },
+  {
+    "id": "T5",
+    "type": "absente",
+    "question": "Combien de paramètres possède GPT-4 ?",
+    "expected": "Refus attendu (GPT-4 n'apparaît dans aucun document du corpus).",
+    "expected_sources": [],
+    "answer": "Je ne trouve pas cette information dans les documents du corpus.",
+    "insufficient": true,
+    "retrieved": [
+      {
+        "rank": 1,
+        "chunk_id": "lewis2020_rag_knowledge_intensive_nlp.pdf::0056",
+        "location": "p. 19",
+        "similarity": 0.6665
+      },
+      {
+        "rank": 2,
+        "chunk_id": "lewis2020_rag_knowledge_intensive_nlp.pdf::0054",
+        "location": "p. 18",
+        "similarity": 0.6088
+      },
+      {
+        "rank": 3,
+        "chunk_id": "lewis2020_rag_knowledge_intensive_nlp.pdf::0055",
+        "location": "p. 19",
+        "similarity": 0.5955
+      },
+      {
+        "rank": 4,
+        "chunk_id": "wikipedia_prompt_engineering.md::0033",
+        "location": "section « History »",
+        "similarity": 0.5923
+      }
+    ],
+    "cited_sources": [],
+    "cited_locations": [],
+    "seconds": 16.4
+  }
+]

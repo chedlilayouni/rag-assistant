@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+# vector index: rebuilt locally with `python -m scripts.ingest`
+data/chroma/
+.env
+.streamlit/secrets.toml
